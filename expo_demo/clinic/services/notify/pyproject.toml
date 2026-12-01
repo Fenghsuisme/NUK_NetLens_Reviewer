@@ -1,0 +1,6 @@
+[project]
+name = "xingan-notify"
+version = "1.4.2"
+description = "杏安診所 通知與報告服務：回診簡訊提醒、檢驗報告 PDF、內部統計"
+requires-python = ">=3.9"
+dependencies = ["Flask==2.0.3", "requests==2.31.0"]

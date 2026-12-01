@@ -1,0 +1,8 @@
+{
+    "name": "netlens-fixture/php81-app",
+    "description": "版本檢查測試專案：PHP ^8.1，故意埋入 8.2～8.4 的相容性問題",
+    "require": {
+        "php": "^8.1",
+        "ext-mysqli": "*"
+    }
+}

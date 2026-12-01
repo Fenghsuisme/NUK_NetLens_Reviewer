@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+models/
+rules/*.yml.bak
+reorganize_log.json
+
+
+# scan output and video assets
+.netlens/
+.netlens_loop.json
+expo_demo/auto/clips/
+expo_demo/auto/frames/

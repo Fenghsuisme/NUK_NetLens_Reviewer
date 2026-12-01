@@ -1,0 +1,16 @@
+{
+    "name": "campus/bookshop",
+    "description": "校園二手書市集：會員、書籍刊登、訂單匯出與金流通知",
+    "type": "project",
+    "require": {
+        "php": "^8.1",
+        "ext-mysqli": "*",
+        "ext-curl": "*",
+        "ext-pdo": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Bookshop\\": "src/"
+        }
+    }
+}

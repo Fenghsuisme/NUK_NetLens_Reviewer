@@ -1,0 +1,96 @@
+{
+ "fixture": "php81_app",
+ "language": "php",
+ "expected_level": "red",
+ "expected_cves": [
+  "CVE-2026-109618",
+  "CVE-2026-109619"
+ ],
+ "expected_target_cycle": "8.3",
+ "conflicts": [
+  {
+   "file": "src/User.php",
+   "line": 18,
+   "change_id": "php82-dynamic-properties",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/User.php",
+   "line": 25,
+   "change_id": "php82-dollar-brace-interpolation",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Export.php",
+   "line": 9,
+   "change_id": "php82-utf8-encode-decode",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Export.php",
+   "line": 17,
+   "change_id": "php84-csv-escape-default",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Repository.php",
+   "line": 14,
+   "change_id": "php84-implicit-nullable-param",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Repository.php",
+   "line": 25,
+   "change_id": "php84-mysqli-ping-kill-refresh",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Repository.php",
+   "line": 32,
+   "change_id": "php84-resource-to-object",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "src/Legacy.php",
+   "line": 9,
+   "change_id": "php83-get-class-no-args",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Legacy.php",
+   "line": 15,
+   "change_id": "php84-trigger-error-e-user-error",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Http.php",
+   "line": 11,
+   "change_id": "php85-resource-free-functions",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Http.php",
+   "line": 17,
+   "change_id": "php86-is-alias-functions",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Http.php",
+   "line": 24,
+   "change_id": "php85-pdo-driver-constants",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Http.php",
+   "line": 30,
+   "change_id": "php86-spl-object-hash",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/Http.php",
+   "line": 38,
+   "change_id": "php86-return-in-finally",
+   "expected_impact": "warning"
+  }
+ ]
+}

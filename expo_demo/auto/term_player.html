@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{ --bg:#0a0b0e; --fg:#e8edf6; --dim:#8894a6; --lime:#b6f24a; --mono:"Cascadia Code","Consolas","Noto Sans Mono CJK TC",monospace; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;background:var(--bg);overflow:hidden;color:var(--fg)}
+  .win{width:1920px;height:1080px;display:flex;flex-direction:column}
+  .bar{height:64px;flex:0 0 64px;display:flex;align-items:center;gap:14px;padding:0 34px;background:#11141a;border-bottom:1px solid #1d222b}
+  .dot{width:16px;height:16px;border-radius:50%}
+  .r{background:#ff5f56}.y{background:#ffbd2e}.g{background:#27c93f}
+  .title{color:var(--dim);font:500 24px var(--mono);margin-left:10px}
+  /* 下方留大片空白，讓「最新輸出」停在畫面中央、與底部字卡分開 */
+  .scr{flex:1;overflow:hidden;padding:30px 46px 440px;font:27px/1.55 var(--mono);white-space:pre-wrap;word-break:break-word;color:var(--fg)}
+  .line{display:block}
+  .b{font-weight:800}.d{opacity:.86}
+  /* 場景說明字幕條（置底） */
+  .cap{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);white-space:nowrap;
+       background:rgba(10,12,16,.96);border:2px solid var(--lime);border-radius:16px;
+       padding:20px 48px;font:700 40px "Microsoft JhengHei","Noto Sans TC",sans-serif;
+       color:#f4f8fc;opacity:0;transition:opacity .5s;
+       box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 34px rgba(182,242,74,.3),0 14px 48px rgba(0,0,0,.6)}
+  .cap.on{opacity:1}
+</style>
+</head>
+<body>
+  <div class="win">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="title" id="title">netlens — zsh</span></div>
+    <div class="scr" id="scr"></div>
+    <div class="cap" id="cap"></div>
+  </div>
+<script>
+// ── 256 色 → hex（xterm 調色盤）──
+function xterm2(n){
+  const base=[[0,0,0],[205,49,49],[13,188,121],[229,229,16],[36,114,200],[188,63,188],[17,168,205],[229,229,229],
+              [102,102,102],[241,76,76],[35,209,139],[245,245,67],[59,142,234],[214,112,214],[41,184,219],[255,255,255]];
+  if(n<16){const c=base[n];return `rgb(${c[0]},${c[1]},${c[2]})`;}
+  if(n<=231){n-=16;const L=[0,95,135,175,215,255];const r=Math.floor(n/36),g=Math.floor((n%36)/6),b=n%6;return `rgb(${L[r]},${L[g]},${L[b]})`;}
+  const c=8+(n-232)*10;return `rgb(${c},${c},${c})`;
+}
+const BASIC={30:'#2b2b2b',31:'#ef5350',32:'#b6f24a',33:'#e8c547',34:'#6ab0ff',35:'#c77dff',36:'#4fd1d1',37:'#d8dee9',
+             90:'#6b7686',91:'#ff8a87',92:'#caff7a',93:'#f0d969',94:'#8ec5ff',95:'#d7a6ff',96:'#7ee7e7',97:'#ffffff'};
+
+// ── 把一行 ANSI 轉成 HTML ──
+function ansiLineToHtml(line){
+  let out='', color=null, bold=false, dim=false, i=0;
+  const esc=/\x1b\[([0-9;]*)m/g;
+  let last=0, m;
+  const chunks=[];
+  while((m=esc.exec(line))!==null){
+    if(m.index>last) chunks.push({t:line.slice(last,m.index)});
+    chunks.push({codes:m[1]});
+    last=esc.lastIndex;
+  }
+  if(last<line.length) chunks.push({t:line.slice(last)});
+  for(const ch of chunks){
+    if(ch.codes!==undefined){
+      const parts=ch.codes.split(';').filter(x=>x!=='').map(Number);
+      if(parts.length===0){color=null;bold=false;dim=false;continue;}
+      for(let k=0;k<parts.length;k++){
+        const p=parts[k];
+        if(p===0){color=null;bold=false;dim=false;}
+        else if(p===1)bold=true;
+        else if(p===2)dim=true;
+        else if(p===22){bold=false;dim=false;}
+        else if(p===39)color=null;
+        else if(p===38&&parts[k+1]===5){color=xterm2(parts[k+2]);k+=2;}
+        else if(BASIC[p])color=BASIC[p];
+      }
+    } else {
+      const cls=(bold?'b ':'')+(dim?'d':'');
+      const style=color?`color:${color}`:'';
+      const text=ch.t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      out+=`<span class="${cls.trim()}" style="${style}">${text}</span>`;
+    }
+  }
+  return out||'&nbsp;';
+}
+
+window.__done=false;
+async function __play(){
+  const cfg=window.__CFG||{};
+  const base=cfg.lineDelay||95, fast=cfg.fastDelay||42, tail=cfg.tail||600;
+  if(cfg.title) document.getElementById('title').textContent=cfg.title;
+  if(cfg.caption){const cap=document.getElementById('cap');cap.textContent=cfg.caption;setTimeout(()=>cap.classList.add('on'),400);}
+  const scr=document.getElementById('scr');
+  const lines=(window.__ANSI||'').replace(/\r/g,'').split('\n');
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms/(cfg.speed||1)));
+  for(const raw of lines){
+    const hold=/^@@HOLD:(\d+)@@/.exec(raw);     // 停留標記：原地暫停，不印任何東西
+    if(hold){ await new Promise(r=>setTimeout(r,parseInt(hold[1],10))); continue; }
+    const div=document.createElement('div');
+    div.className='line';
+    div.innerHTML=ansiLineToHtml(raw);
+    scr.appendChild(div);
+    scr.scrollTop=scr.scrollHeight;
+    const prog=/^\s+[AB]\s\[/.test(raw);          // 掃描進度行 → 快
+    const blank=raw.trim()==='';
+    await sleep(prog?fast:(blank?base*0.5:base));
+  }
+  await sleep(tail);
+  window.__done=true;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+services:
+  web:
+    build: ./web
+    ports: ["8080:80"]
+    env_file: web/.env
+    volumes: ["./web/storage:/var/www/html/storage"]
+    depends_on: [notify]
+  notify:
+    build: ./services/notify
+    env_file: services/notify/.env
+    environment:
+      CLINIC_DB_PATH: /data/clinic.sqlite
+      CLINIC_REPORT_DIR: /data/reports
+    volumes: ["./web/storage:/data"]

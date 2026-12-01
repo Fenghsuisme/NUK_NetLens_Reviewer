@@ -1,0 +1,11 @@
+{
+ "fixture": "php84_clean",
+ "language": "php",
+ "expected_level": "green",
+ "expected_cves": [],
+ "fp_compat_range": [
+  "8.1",
+  "8.6"
+ ],
+ "conflicts": []
+}

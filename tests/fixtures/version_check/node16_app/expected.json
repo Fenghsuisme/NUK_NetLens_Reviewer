@@ -1,0 +1,59 @@
+{
+ "fixture": "node16_app",
+ "language": "nodejs",
+ "expected_level": "red",
+ "expected_cves": [],
+ "expected_target_cycle": "24",
+ "conflicts": [
+  {
+   "file": "src/server.js",
+   "line": 7,
+   "change_id": "node24-url-parse",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/server.js",
+   "line": 9,
+   "change_id": "node22-util-isarray",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "src/server.js",
+   "line": 16,
+   "change_id": "node24-outgoingmessage-headers",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "src/server.js",
+   "line": 21,
+   "change_id": "node23-util-is-removed",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "src/storage.js",
+   "line": 6,
+   "change_id": "node22-crypto-createcipher",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "src/storage.js",
+   "line": 13,
+   "change_id": "node24-fs-access-constants",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "src/storage.js",
+   "line": 22,
+   "change_id": "node25-fs-rmdir-recursive",
+   "expected_impact": "breaks"
+  }
+ ],
+ "out_of_range": [
+  {
+   "file": "src/storage.js",
+   "line": 27,
+   "change_id": "node10-buffer-constructor",
+   "note": "v10 起已是執行期棄用；16 → 26 之間沒有新變化，依規格（目前版本 < introduced_in ≤ 建議版本）不檢查"
+  }
+ ]
+}

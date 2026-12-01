@@ -1,0 +1,9 @@
+{
+  "name": "netlens-fixture-node16-app",
+  "version": "1.0.0",
+  "description": "版本檢查測試專案：engines.node 16，埋入 v17～v26 之間棄用或移除的 API",
+  "main": "src/server.js",
+  "engines": {
+    "node": "16"
+  }
+}

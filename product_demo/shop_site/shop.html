@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小芳的手作商店</title>
+<style>
+:root{--bg:#faf6f0;--card:#fff;--ink:#3b2f2a;--muted:#8a7b70;--line:#eadfd3;--brand:#c0714f;--brand2:#e9a27f;--ok:#1f9d6b;--bad:#d64045}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+/* 示範控制列（不屬於商店本身） */
+.demo{background:#0d1220;color:#d7def0;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:14px;border-bottom:3px solid #3a7bff}
+.demo b{color:#fff}
+.demo .tag{font-size:12px;color:#8fa3c8;letter-spacing:.05em;display:inline-flex;align-items:center;gap:7px}.nl-logo{width:22px;height:22px;filter:drop-shadow(0 0 5px rgba(94,200,255,.7))}
+.vers{display:flex;gap:6px;flex-wrap:wrap}
+.vers button{background:#1a2238;color:#c5d0ea;border:1px solid #2c3858;border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.vers button.on.original{background:var(--bad);border-color:var(--bad);color:#fff}
+.vers button.on.netlens,.vers button.on.fixed{background:var(--ok);border-color:var(--ok);color:#fff}
+.vers button:disabled{opacity:.35;cursor:not-allowed}
+.fill{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.fill button{background:transparent;border:1px dashed #50608a;color:#c5d0ea;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.fill button.atk{border-color:#ff6b70;color:#ff9a9d}
+.codebar{background:#111829;color:#cbd5ea;padding:10px 24px;font:13px/1.55 Consolas,"Cascadia Mono",monospace;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;border-bottom:1px solid #222c44}
+.codebar span{color:#7d8fb5}
+.codebar pre{margin:0;white-space:pre-wrap;word-break:break-all}
+.codebar .sql{color:#ffd479}
+/* 商店 */
+header.shop{max-width:1040px;margin:0 auto;padding:36px 24px 8px;display:flex;align-items:flex-end;gap:16px}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--brand2),var(--brand));display:grid;place-items:center;font-size:28px}
+header h1{margin:0;font-size:28px}
+header p{margin:4px 0 0;color:var(--muted)}
+main{max-width:1040px;margin:0 auto;padding:16px 24px 60px;display:grid;grid-template-columns:1fr 400px;gap:24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start;align-items:start}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.p .ic{font-size:42px;height:70px;display:grid;place-items:center;background:#f6ede3;border-radius:12px;margin-bottom:10px}
+.p h3{margin:0 0 4px;font-size:15px}.p .pr{color:var(--brand);font-weight:700}
+.p small{display:block;color:var(--muted);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;align-self:start;position:sticky;top:16px}
+.card h2{margin:0 0 4px;font-size:20px}.card p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:15px Consolas,"Noto Sans TC",monospace;color:var(--ink);background:#fffdfa}
+input:focus{outline:2px solid var(--brand2);border-color:var(--brand2)}
+.go{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+#result{margin-top:16px}
+.alert{border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:10px;font-weight:700}
+.alert.bad{background:#fde8e8;color:#a3262b;border:1px solid #f5b5b8;animation:shake .45s}
+.alert.ok{background:#e4f6ee;color:#146b49;border:1px solid #a9dfc8}
+.alert.err{background:#fff4e0;color:#8a5a00;border:1px solid #f1d29a;font-weight:500;font-family:Consolas,monospace;font-size:13px;word-break:break-all}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.o{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px;background:#fffdfa}
+.o.leak{border-color:#f5b5b8;background:#fff6f6}
+.o b{font-size:15px}.o .m{color:var(--muted);font-size:13px;margin-top:2px}
+.note{max-width:1040px;margin:0 auto;padding:0 24px 30px;color:var(--muted);font-size:12px}
+@media(max-width:860px){main{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.card{position:static}.fill{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="demo">
+  <span class="tag"><svg class="nl-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="nlshop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#5ec8ff"/></linearGradient></defs><circle cx="27" cy="27" r="19" fill="rgba(94,200,255,.08)" stroke="url(#nlshop)" stroke-width="5"/><path d="M41 41 L57 57" stroke="#5ec8ff" stroke-width="8" stroke-linecap="round"/><path d="M21 19 L14 27 L21 35 M33 19 L40 27 L33 35" fill="none" stroke="#5ec8ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>NetLens 示範控制列</span>
+  <span>網站目前執行：<b id="cur">…</b></span>
+  <div class="vers" id="vers"></div>
+  <div class="fill">
+    <button id="fill-ok">填入：一般客人查詢</button>
+    <button id="fill-atk" class="atk">填入：攻擊字串</button>
+  </div>
+</div>
+<div class="codebar">
+  <span>執行中的程式</span><pre id="code">…</pre>
+  <span>實際送出的 SQL</span><pre class="sql" id="sql">（尚未查詢）</pre>
+</div>
+
+<header class="shop">
+  <div class="logo">🧶</div>
+  <div><h1>小芳的手作商店</h1><p>一針一線，都是小芳親手做的 · 滿 1,200 免運</p></div>
+</header>
+<main>
+  <section class="grid" id="products"></section>
+  <aside class="card">
+    <h2>查詢我的訂單</h2>
+    <p>輸入下單時留的手機號碼，就能查到你的訂單。</p>
+    <form class="row" id="f"><input id="phone" placeholder="例如 0912-345-678" autocomplete="off"><button class="go">查詢</button></form>
+    <div id="result"></div>
+  </aside>
+</main>
+<p class="note">虛構店家與虛構客戶資料，僅供 NetLens 資安展示，只在本機執行。</p>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let info = null;
+
+async function refresh() {
+  info = await (await fetch('/api/version')).json();
+  $('#cur').textContent = info.label;
+  $('#code').textContent = info.code || '（找不到 orders_by_phone 函式）';
+  $('#vers').innerHTML = Object.entries(info.labels).map(([k, v]) =>
+    `<button class="${k} ${k === info.version ? 'on' : ''}" data-v="${k}" ${info.available[k] ? '' : 'disabled title="還沒有 NetLens 修復結果"'}>${esc(v)}</button>`).join('');
+}
+$('#vers').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-v]'); if (!b || b.disabled) return;
+  const r = await fetch('/api/version', {method: 'POST', body: JSON.stringify({version: b.dataset.v})});
+  if (!r.ok) { alert((await r.json()).error); return; }
+  await refresh(); $('#result').innerHTML = ''; $('#sql').textContent = '（尚未查詢）';
+});
+
+async function loadProducts() {
+  const r = await (await fetch('/api/products')).json();
+  $('#products').innerHTML = (r.products || []).map(p =>
+    `<div class="p"><div class="ic">${p.icon}</div><h3>${esc(p.name)}</h3><div class="pr">NT$ ${p.price}</div><small>庫存 ${p.stock}</small></div>`).join('');
+}
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const phone = $('#phone').value;
+  const r = await (await fetch('/api/orders?phone=' + encodeURIComponent(phone))).json();
+  $('#sql').textContent = r.sql || '（沒有送出 SQL）';
+  if (r.error) { $('#result').innerHTML = `<div class="alert err">${esc(r.error)}</div>`; return; }
+  const people = new Set(r.orders.map(o => o.phone));
+  let html = '';
+  if (people.size > 1) html += `<div class="alert bad">⚠ 一次查出 ${people.size} 位客人的姓名、電話與地址——這些都不是你的訂單</div>`;
+  else if (!r.orders.length) html += `<div class="alert ok">查無訂單，請確認手機號碼</div>`;
+  html += r.orders.map(o => `<div class="o ${people.size > 1 ? 'leak' : ''}"><b>${esc(o.customer_name)}</b>　${esc(o.phone)}<div class="m">${esc(o.address || '')}</div><div class="m">訂單 #${o.id} · NT$ ${o.total} · ${esc(String(o.created_at).slice(0, 10))}</div></div>`).join('');
+  $('#result').innerHTML = html;
+});
+$('#fill-ok').onclick = () => { $('#phone').value = '0912-345-678'; $('#phone').focus(); };
+$('#fill-atk').onclick = () => { $('#phone').value = "' OR '1'='1"; $('#phone').focus(); };
+
+refresh().then(loadProducts);
+</script>
+</body>
+</html>

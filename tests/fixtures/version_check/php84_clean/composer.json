@@ -1,0 +1,12 @@
+{
+    "name": "netlens-fixture/php84-clean",
+    "description": "版本檢查測試專案：PHP 8.4 最新修補版，沒有相容性問題（量誤報用）",
+    "require": {
+        "php": "^8.4"
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.28"
+        }
+    }
+}

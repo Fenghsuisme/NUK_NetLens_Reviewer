@@ -1,0 +1,116 @@
+/* NetLens 深色科技主題：html[data-theme=dark] 時套用，淺色版完全不受影響 */
+html[data-theme=dark]{
+  --bg:#060a13;--surface:#0d1422;--surface-2:#111a2c;--ink:#e6edf7;--muted:#8796ad;--line:#1d2a40;
+  --blue:#3b8cff;--blue-dark:#2f7cf0;--blue-soft:#13233f;--cyan:#22d3ee;
+  --red:#ff5d6c;--red-soft:#2a1219;--amber:#ffb547;--amber-soft:#2a2011;--green:#2fd396;--green-soft:#0f2a21;
+  --shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark
+}
+html[data-theme=dark],html[data-theme=dark] body{background:var(--bg)}
+html[data-theme=dark] body{
+  background-image:
+    radial-gradient(900px 500px at 12% -10%,rgba(59,140,255,.16),transparent 60%),
+    radial-gradient(700px 420px at 95% 5%,rgba(34,211,238,.10),transparent 60%),
+    linear-gradient(rgba(120,160,220,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,160,220,.045) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px;background-attachment:fixed
+}
+html[data-theme=dark] .topbar{background:rgba(8,13,24,.82);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+html[data-theme=dark] .brand-mark{background:none;box-shadow:none}html[data-theme=dark] .brand-mark img{width:34px;height:34px;filter:drop-shadow(0 0 6px rgba(94,200,255,.75)) drop-shadow(0 0 14px rgba(94,200,255,.35))}
+html[data-theme=dark] .brand-tag{border-left-color:var(--line)}
+html[data-theme=dark] .nav-link{color:#8fa0b8}
+html[data-theme=dark] .nav-link:hover,html[data-theme=dark] .nav-link.active{color:#cfe2ff}
+html[data-theme=dark] .nav-link.active:after{background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 12px var(--blue)}
+html[data-theme=dark] .account-menu{color:#a9b6c9}
+html[data-theme=dark] .avatar{background:#15274a;color:#9cc4ff}
+html[data-theme=dark] .eyebrow{color:var(--cyan)}
+html[data-theme=dark] .page-heading h1{background:linear-gradient(90deg,#fff 30%,#9cc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 卡片：玻璃質感 + 細光邊 */
+html[data-theme=dark] .card{background:linear-gradient(180deg,rgba(19,29,48,.92),rgba(12,19,33,.92));border-color:#1c2a42;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.04)}
+html[data-theme=dark] .card h2,html[data-theme=dark] .modal h2,html[data-theme=dark] h3{color:var(--ink)}
+html[data-theme=dark] .status-pill,html[data-theme=dark] .source-pill{background:#16213a;color:#93a4bd}
+html[data-theme=dark] .donut:before{background:#0d1524}
+html[data-theme=dark] .donut{filter:drop-shadow(0 0 14px rgba(255,93,108,.25))}
+html[data-theme=dark] .summary-card.is-clear .donut{filter:drop-shadow(0 0 16px rgba(47,211,150,.4))}
+html[data-theme=dark] .summary-card.is-clear{border-color:#1d5a45}
+html[data-theme=dark] .score-legend{color:#97a7bd}
+html[data-theme=dark] .score-legend b,html[data-theme=dark] .report-meta b{color:var(--ink)}
+html[data-theme=dark] .report-meta,html[data-theme=dark] .findings-heading,html[data-theme=dark] .finding{border-color:var(--line)}
+html[data-theme=dark] .finding-impact{color:#a9b6c9}
+html[data-theme=dark] .finding-meta{color:#7486a0}
+html[data-theme=dark] .finding-meta .sep{color:#3a4a63}
+html[data-theme=dark] .verdict.risk{color:#ffb3ba}
+html[data-theme=dark] .verdict.warn{color:#ffd79a}
+html[data-theme=dark] .verdict.clear{color:#8af0c6}
+html[data-theme=dark] .fix-button{background:transparent;border-color:#26406a;color:#9cc4ff}
+html[data-theme=dark] .fix-button:hover{background:#13233f;border-color:var(--blue)}
+html[data-theme=dark] .card-footer,html[data-theme=dark] .usage-note,html[data-theme=dark] .quota-line{color:#7f90a8}
+html[data-theme=dark] .quota-line strong{color:#c4d0e0}
+html[data-theme=dark] .quota-track{background:#18233a}
+html[data-theme=dark] .quota-track i{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+html[data-theme=dark] .plan-chip{background:#13233f;border-color:#22406e;color:#9cc4ff}
+html[data-theme=dark] .loop-icon,html[data-theme=dark] .step-number,html[data-theme=dark] .empty-icon,html[data-theme=dark] .upload-icon{background:#13233f;color:#7fb2ff}
+html[data-theme=dark] .badge-mark{background:#18233a;color:#7f90a8}
+html[data-theme=dark] .badge-mark.passed{background:var(--green);color:#04130d;box-shadow:0 0 18px rgba(47,211,150,.5)}
+html[data-theme=dark] .badge-status{background:#18233a;color:#8796ad}
+html[data-theme=dark] .badge-status.passed{background:var(--green-soft);color:#8af0c6}
+html[data-theme=dark] .empty-state{color:#7f90a8}
+html[data-theme=dark] .empty-state strong{color:#c4d0e0}
+
+/* 按鈕 */
+html[data-theme=dark] .button.primary{background:linear-gradient(135deg,#2f7cf0,#3b8cff);box-shadow:0 0 0 1px rgba(120,170,255,.25),0 8px 24px rgba(59,140,255,.35)}
+html[data-theme=dark] .button.primary:hover{background:linear-gradient(135deg,#3b8cff,#5aa0ff)}
+html[data-theme=dark] .button.secondary{background:#16213a;color:#c4d0e0;border-color:#22314d}
+html[data-theme=dark] .button.outline{background:transparent;color:#c4d0e0;border-color:#2a3b5a}
+html[data-theme=dark] .button.outline:hover{border-color:var(--blue);color:#fff}
+html[data-theme=dark] .text-button,html[data-theme=dark] .row-link{color:#7fb2ff}
+
+/* 表格與方案 */
+html[data-theme=dark] th{background:#121c2f;color:#8796ad}
+html[data-theme=dark] td{border-color:var(--line);color:#a9b6c9}
+html[data-theme=dark] td strong,html[data-theme=dark] .amount-cell{color:var(--ink)}
+html[data-theme=dark] .table-status,html[data-theme=dark] .demo-tag{background:#2a2011;color:#ffd79a}
+html[data-theme=dark] .price-card.featured{border-color:#2f5fa8;box-shadow:0 0 0 1px rgba(59,140,255,.25),0 0 30px rgba(59,140,255,.18)}
+html[data-theme=dark] .price-desc,html[data-theme=dark] .price-features,html[data-theme=dark] .price-audience{color:#8796ad}
+html[data-theme=dark] .language-tags span{background:#13233f;border-color:#22406e;color:#9cc4ff}
+html[data-theme=dark] .step-card p,html[data-theme=dark] .support-card p{color:#8796ad}
+html[data-theme=dark] .footer{background:rgba(8,13,24,.7);border-top-color:var(--line);color:#66778f}
+
+/* 視窗與表單 */
+html[data-theme=dark] .modal-backdrop{background:rgba(2,6,14,.7)}
+html[data-theme=dark] .modal{background:#0d1524;border:1px solid #1f2d47;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(59,140,255,.08)}
+html[data-theme=dark] .modal-intro,html[data-theme=dark] .model-status,html[data-theme=dark] .privacy-note{color:#8796ad}
+html[data-theme=dark] .close-modal{color:#7f90a8}
+html[data-theme=dark] .field-label{color:#a9b6c9}
+html[data-theme=dark] .text-input{background:#0a111e;border-color:#22314d;color:var(--ink)}
+html[data-theme=dark] .text-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,140,255,.2)}
+html[data-theme=dark] .segmented{background:#0a111e;border:1px solid #1b2840}
+html[data-theme=dark] .segment{color:#8796ad}
+html[data-theme=dark] .segment.active{background:#16233d;color:#cfe2ff;box-shadow:0 0 0 1px #2a4677}
+html[data-theme=dark] .upload-zone{background:rgba(59,140,255,.05);border-color:#2a4677;color:#a9b6c9}
+html[data-theme=dark] .upload-zone:hover,html[data-theme=dark] .upload-zone.dragging{background:rgba(59,140,255,.12);border-color:var(--blue)}
+html[data-theme=dark] .uploaded-file-row{background:#0a111e;border-color:#1d2a40}
+html[data-theme=dark] .file-name{color:#dbe6f5}
+html[data-theme=dark] .workflow-progress{background:#0a1528;border-color:#1f3760}
+html[data-theme=dark] .progress-head strong{color:#dbe6f5}
+html[data-theme=dark] .progress-track{background:#18233a}
+html[data-theme=dark] .progress-steps li:before{background:#0d1524;border-color:#2a3b5a}
+html[data-theme=dark] .progress-steps li.active{color:#cfe2ff}
+html[data-theme=dark] .generated-section,html[data-theme=dark] .repair-section,html[data-theme=dark] .uploaded-preview-section,html[data-theme=dark] .scan-complete{background:#0b1220;border-color:#1d2a40}
+html[data-theme=dark] .scan-complete.risk{background:linear-gradient(180deg,#24111a,#0b1220);border-color:#5a2633}
+html[data-theme=dark] .scan-complete.warn{background:linear-gradient(180deg,#261d10,#0b1220);border-color:#5a4520}
+html[data-theme=dark] .scan-complete.clear{background:linear-gradient(180deg,#0e2a21,#0b1220);border-color:#1d5a45}
+html[data-theme=dark] .scan-complete.clear h3{color:#8af0c6}
+html[data-theme=dark] .stat,html[data-theme=dark] .sum{background:#121c2f;color:#8796ad}
+html[data-theme=dark] .generated-file-button{background:#0a111e;border-color:#1d2a40;color:#a9b6c9}
+html[data-theme=dark] .generated-file-button.active{background:#13233f;border-color:var(--blue);color:#cfe2ff}
+html[data-theme=dark] .generated-code,html[data-theme=dark] .evidence,html[data-theme=dark] .prompt-box{background:#070c16;border-color:#1d2a40;color:#cfe2ff}
+html[data-theme=dark] .prompt-context{background:#121c2f;color:#a9b6c9}
+html[data-theme=dark] .finding-detail dd{color:#c4d0e0}
+html[data-theme=dark] .checklist label{border-color:#1d2a40}
+html[data-theme=dark] .demo-disclaimer{background:#2a2011;color:#ffd79a}
+html[data-theme=dark] .inline-error{background:#2a1219;color:#ffb3ba}
+html[data-theme=dark] .clear-report{background:var(--green-soft);color:#8af0c6}
+html[data-theme=dark] .toast{background:#16233d;border:1px solid #2a4677}
+html[data-theme=dark] .risk-label.zero{background:#16213a;color:#5d6e88}
+html[data-theme=dark] .notice-mark{background:var(--amber-soft)}

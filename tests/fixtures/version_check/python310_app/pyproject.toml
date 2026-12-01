@@ -1,0 +1,5 @@
+[project]
+name = "netlens-fixture-python310-app"
+version = "1.0.0"
+description = "版本檢查測試專案：requires-python >=3.10，埋入 3.11～3.14 移除或改變的 API"
+requires-python = ">=3.10"

@@ -1,0 +1,75 @@
+{
+ "fixture": "python310_app",
+ "language": "python",
+ "expected_level": "red",
+ "expected_cves": [],
+ "expected_target_cycle": "3.12",
+ "conflicts": [
+  {
+   "file": "app/build.py",
+   "line": 2,
+   "change_id": "py312-distutils",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "app/build.py",
+   "line": 13,
+   "change_id": "py312-configparser-legacy",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "app/build.py",
+   "line": 20,
+   "change_id": "py312-datetime-utcnow",
+   "expected_impact": "warning"
+  },
+  {
+   "file": "app/net.py",
+   "line": 2,
+   "change_id": "py312-asyncore-asynchat",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "app/net.py",
+   "line": 4,
+   "change_id": "py313-dead-batteries",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "app/net.py",
+   "line": 17,
+   "change_id": "py312-ssl-wrap-socket",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "app/net.py",
+   "line": 33,
+   "change_id": "py314-asyncio-get-event-loop",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "tests_app/test_build.py",
+   "line": 9,
+   "change_id": "py312-unittest-aliases",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "app/report.py",
+   "line": 7,
+   "change_id": "py315-sqlite3-connect-keyword-only",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "app/report.py",
+   "line": 11,
+   "change_id": "py315-strptime-day-without-year",
+   "expected_impact": "breaks"
+  },
+  {
+   "file": "app/report.py",
+   "line": 20,
+   "change_id": "py315-importlib-load-module",
+   "expected_impact": "breaks"
+  }
+ ]
+}

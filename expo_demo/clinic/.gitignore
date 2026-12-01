@@ -1,0 +1,8 @@
+.env
+web/.env
+web/storage/*.sqlite
+web/storage/reports/*/
+web/vendor/
+__pycache__/
+.venv/
+.netlens/

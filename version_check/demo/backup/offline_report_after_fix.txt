@@ -1,0 +1,60 @@
+=== 版本檢查（資料庫日期：2026-11-25）===
+PHP 8.1.0（來源：composer.json:require.php；範圍最低版本（composer.json:require.php：^8.1））  🔴 立即更新
+  原因：受 CVE-2024-4577、CVE-2026-109618、CVE-2026-109619 影響（KEV 收錄，已被實際利用）；受 CVE-2021-21708、CVE-2022-31627、CVE-2022-37454、CVE-2023-3824 等 10 個 影響（CVSS ≥ 9.0）；8.1 已於 2025-12-31 停止官方維護；另有 32 個已知 CVE
+  候選版本（升級目標由你決定，可用 --target 指定）：
+    穩健　　 8.3.37   （8.3 線支援到 2027-12-31） → 要處理 0 處、人工確認 5 項
+    最新長期 8.6.0    （8.6 線支援到 2030-12-31） → 要處理 10 處、人工確認 19 項
+    指定版本 8.3.37   （8.3 線支援到 2027-12-31） → 要處理 0 處、人工確認 5 項（與上面相同）  ← 預設建議
+  相容性檢查（8.1.0 → 8.6.0，62 項變更）：10 個位置受影響
+    src/AccountingLink.php:10  DBA / ODBC 資源改為物件，is_resource() 檢查失效（8.4）
+        if (!is_resource($conn)) {
+        官方說明：https://www.php.net/manual/en/migration84.incompatible.php
+    src/BookRepository.php:13  隱式 nullable 參數型別已棄用（8.4）
+        public function search(string $keyword, Logger $logger = null): array
+        官方說明：https://www.php.net/manual/en/migration84.deprecated.php
+    src/BookRepository.php:27  mysqli_ping() / mysqli_kill() / mysqli_refresh() 已棄用（8.4）
+        return mysqli_ping($this->db);
+        官方說明：https://www.php.net/manual/en/migration84.deprecated.php
+    src/OrderExport.php:17  fputcsv() / fgetcsv() / str_getcsv() 使用 escape 預設值已棄用（8.4）
+        fputcsv($fh, $row);
+        官方說明：https://www.php.net/manual/en/migration84.deprecated.php
+    src/PaymentNotify.php:12  curl_close() / finfo_close() / imagedestroy() / xml_parser_free() 已棄用（8.5）
+        curl_close($ch);
+        官方說明：https://www.php.net/manual/en/migration85.deprecated.php
+    src/PaymentNotify.php:18  is_double() / is_long() / is_integer() / doubleval() 已棄用（8.6）
+        return is_integer($v) && $v > 0;
+        官方說明：https://www.php.net/manual/en/migration86.deprecated.php
+    src/PaymentNotify.php:25  PDO 類別上的驅動程式專用常數已棄用（8.5）
+        \PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8mb4',
+        官方說明：https://www.php.net/manual/en/migration85.deprecated.php
+    src/PaymentNotify.php:31  spl_object_hash() / spl_classes() 已棄用（8.6）
+        return spl_object_hash($event);
+        官方說明：https://www.php.net/manual/en/migration86.deprecated.php
+    src/PaymentNotify.php:39  在 finally 區塊中 return 已棄用（8.6）
+        return [];
+        官方說明：https://www.php.net/manual/en/migration86.deprecated.php
+    src/Support.php:13  trigger_error() 搭配 E_USER_ERROR 已棄用（8.4）
+        trigger_error($msg, E_USER_ERROR);
+        官方說明：https://www.php.net/manual/en/migration84.deprecated.php
+  需人工確認的變更：19 項（無法用規則偵測，請對照官方連結）
+    - str_split() 對空字串改回傳空陣列（8.2）https://www.php.net/manual/en/migration82.incompatible.php
+    - strtolower() 等大小寫轉換函式不再受 locale 影響（8.2）https://www.php.net/manual/en/migration82.incompatible.php
+    - glob() 在路徑全被 open_basedir 限制時改回傳空陣列（8.2）https://www.php.net/manual/en/migration82.incompatible.php
+    - 對空字串或非數字字串使用 ++ / -- 已棄用（8.3）https://www.php.net/manual/en/migration83.deprecated.php
+    - range() 的多項行為改變（8.3）https://www.php.net/manual/en/migration83.incompatible.php
+    - exit() / die() 行為更像函式，傳入無效型別會拋 TypeError（8.4）https://www.php.net/manual/en/migration84.incompatible.php
+    - 0 的負數次方已棄用（8.4）https://www.php.net/manual/en/migration84.deprecated.php
+    - 以 null 當陣列鍵已棄用（8.5）https://www.php.net/manual/en/migration85.deprecated.php
+    - 對非數字字串使用 ++ 已棄用（8.5）https://www.php.net/manual/en/migration85.deprecated.php
+    - __sleep() / __wakeup() 軟性棄用（8.5）https://www.php.net/manual/en/migration85.deprecated.php
+    - __debugInfo() 回傳 null 已棄用（8.5）https://www.php.net/manual/en/migration85.deprecated.php
+    - 非 CLI 環境由查詢字串產生 $_SERVER['argc'] / ['argv'] 已棄用（8.5）https://www.php.net/manual/en/migration85.deprecated.php
+    - disable_classes INI 設定已移除（8.5）https://www.php.net/manual/en/migration85.incompatible.php
+    - 無法表示為整數的浮點數轉 int 會產生警告（8.5）https://www.php.net/manual/en/migration85.incompatible.php
+    - 對非陣列值使用 [] / list() 解構會產生警告（8.5）https://www.php.net/manual/en/migration85.incompatible.php
+    - session cookie 預設改為 HttpOnly、SameSite=Lax（8.6）https://www.php.net/manual/en/migration86.incompatible.php
+    - trim() 預設也會去除換頁字元 \f（8.6）https://www.php.net/manual/en/migration86.incompatible.php
+    - ?? 與 empty() 遇到魔術屬性時不再呼叫 __get()（8.6）https://www.php.net/manual/en/migration86.incompatible.php
+    - let / is / readonly / namespace 等保留名稱作為識別名稱已棄用（8.6）https://www.php.net/manual/en/migration86.deprecated.php
+--- 耗時：偵測＋比對 0.3s、相容性檢查 8.81s，合計 9.12s
+--- 資料來源：endoflife.date、NVD、CISA KEV（快照 2026-11-25T15:32:25+08:00）

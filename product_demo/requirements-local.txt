@@ -1,0 +1,10 @@
+# NetLens 產品展示：本機掃描所需套件（不需 PyTorch／GPU）
+# 安裝：雙擊 setup_local.bat，或手動
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements-local.txt
+semgrep==1.186.0
+openvino==2026.4.1
+transformers==5.23.0
+tokenizers==0.23.3
+numpy==2.4.6
+PyYAML==6.0.4

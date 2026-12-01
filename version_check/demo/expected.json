@@ -1,0 +1,27 @@
+{
+ "project": "campus-bookshop",
+ "language": "php",
+ "version": "8.1.0",
+ "expected_level": "red",
+ "options": {
+  "steady": {"version": "8.3.37", "hits": 4, "manual_changes": 5},
+  "latest": {"version": "8.6.0", "hits": 14, "manual_changes": 19}
+ },
+ "conflicts": [
+  {"file": "src/Member.php", "line": 19, "change_id": "php82-dynamic-properties", "expected_impact": "warning"},
+  {"file": "src/Member.php", "line": 25, "change_id": "php82-dollar-brace-interpolation", "expected_impact": "warning"},
+  {"file": "src/OrderExport.php", "line": 9, "change_id": "php82-utf8-encode-decode", "expected_impact": "warning"},
+  {"file": "src/Support.php", "line": 8, "change_id": "php83-get-class-no-args", "expected_impact": "warning"},
+  {"file": "src/OrderExport.php", "line": 17, "change_id": "php84-csv-escape-default", "expected_impact": "warning"},
+  {"file": "src/BookRepository.php", "line": 13, "change_id": "php84-implicit-nullable-param", "expected_impact": "warning"},
+  {"file": "src/BookRepository.php", "line": 27, "change_id": "php84-mysqli-ping-kill-refresh", "expected_impact": "warning"},
+  {"file": "src/AccountingLink.php", "line": 10, "change_id": "php84-resource-to-object", "expected_impact": "breaks"},
+  {"file": "src/Support.php", "line": 13, "change_id": "php84-trigger-error-e-user-error", "expected_impact": "warning"},
+  {"file": "src/PaymentNotify.php", "line": 12, "change_id": "php85-resource-free-functions", "expected_impact": "warning"},
+  {"file": "src/PaymentNotify.php", "line": 25, "change_id": "php85-pdo-driver-constants", "expected_impact": "warning"},
+  {"file": "src/PaymentNotify.php", "line": 18, "change_id": "php86-is-alias-functions", "expected_impact": "warning"},
+  {"file": "src/PaymentNotify.php", "line": 31, "change_id": "php86-spl-object-hash", "expected_impact": "warning"},
+  {"file": "src/PaymentNotify.php", "line": 39, "change_id": "php86-return-in-finally", "expected_impact": "warning"}
+ ],
+ "note": "PaymentNotify.php:39 的 finally return 目前就會讓 loadGatewayConfig() 永遠回傳空陣列（與升級無關的既有錯誤），示範時可提及。"
+}

@@ -1,0 +1,35 @@
+
+[38;5;156m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[38;5;156m  ②   [1m[97m一句話，交給 AI 跑 NetLens[0m
+  [2m同時查：我們寫的程式 ＋ 執行環境版本[0m
+[38;5;156m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[38;5;250m  ╭──────────────────────────────────────────────────────────────────────╮[0m
+[38;5;250m  │[0m[38;5;190m AI 助手[0m                                                                [38;5;250m│[0m
+[38;5;250m  │                                                                      │[0m
+[38;5;250m  │[0m  [38;5;156m❯[0m [97m這個診所系統快要上線了，幫我在上線前做一次完整的資安檢查。[0m
+[38;5;250m  ╰──────────────────────────────────────────────────────────────────────╯[0m
+  [38;5;250m好的——我用 NetLens 的 skill 在上線前完整檢查一次，同時看程式與執行環境兩條線。[0m
+  [2m⏺[0m [38;5;80mBash[0m[2m(netlens skill)[0m
+    [2m└[0m [97mpython -m netlens_review . --reset[0m
+NetLens Review 1.0.0 · xingan-clinic · 2026-11-30 12:13
+──────────────────────────────────────────────────────────────────
+Lane A  第三方執行環境（NVD · CISA KEV · endoflife.date 快照 2026-11-25）
+  services/notify/  Python 3.9.18   🔴 立即更新  
+                    ★3.12.16 穩健 5 處 │  3.15.2 最新長期 7 處
+  web/              PHP 8.1.0    🔴 立即更新  KEV ×3
+                    ★8.3.37 穩健 2 處 │  8.6.0 最新長期 5 處
+
+Lane B  第一方原始碼  37 個檔案 · 1,446 行
+  Semgrep 命中 15 → CodeBERT 判斷 15 → 🔴 確認 4 · 🟡 複查 3 · ⚪ 已過濾 5
+  🔴 指令注入     services/notify/notify/pdf.py:39  0.992
+  🔴 硬編碼密碼    services/notify/notify/sms.py:21  0.999
+  🔴 路徑遊走     web/src/Controller/ReportController.php:51  1.000
+  🔴 SQL 注入   web/src/Repository/AppointmentRepository.php:58  1.000
+  🟡 指令注入     services/notify/notify/pdf.py:20  0.829
+  🟡 伺服器端請求偽造 services/notify/notify/sms.py:25  1.000
+  🟡 路徑遊走     web/src/View/View.php:11  0.978
+──────────────────────────────────────────────────────────────────
+耗時 90.2s（Lane A 20.0s · Lane B 90.2s，Semgrep 平行 4，模型 5.5s）· 全程本機，未連網
+報告  C:\Users\train\netlens_demo\xingan-clinic\.netlens\report.html
+給 AI 助理：C:\Users\train\netlens_demo\xingan-clinic\.netlens\agent.json
+verdict: CONTINUE

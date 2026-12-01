@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{ --bg:#0a0b0e; --fg:#e8edf2; --dim:#6b7686; --lime:#b6f24a; --mono:"Cascadia Code","Consolas",monospace; --sans:"Microsoft JhengHei","Noto Sans TC",sans-serif; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;background:var(--bg);overflow:hidden}
+  .stage{width:1920px;height:1080px;position:relative;display:flex;align-items:center;justify-content:center}
+  .grain{position:absolute;inset:0;background:radial-gradient(1200px 800px at 50% 50%,rgba(182,242,74,.05),transparent 70%)}
+
+  /* 數字群 */
+  .nums{position:absolute;display:flex;gap:110px;align-items:flex-start;animation:groupout .6s 6.6s forwards}
+  .stat{opacity:0;transform:translateY(40px) scale(.9);text-align:center}
+  .stat .n{font:800 172px var(--mono);color:var(--lime);line-height:1;letter-spacing:-5px}
+  .stat .l{font:700 46px var(--sans);color:var(--fg);margin-top:16px}
+  .stat .s{font:400 26px var(--sans);color:var(--dim);margin-top:8px}
+  .stat:nth-child(1){animation:pop .6s .4s cubic-bezier(.2,.8,.2,1) forwards}
+  .stat:nth-child(2){animation:pop .6s 1.5s cubic-bezier(.2,.8,.2,1) forwards}
+  .stat:nth-child(3){animation:pop .6s 2.6s cubic-bezier(.2,.8,.2,1) forwards}
+
+  /* 收尾卡 */
+  .end{position:absolute;display:flex;flex-direction:column;align-items:center;opacity:0;animation:fadein .7s 7.1s forwards}
+  .end .logo{width:120px;height:120px;filter:drop-shadow(0 0 18px rgba(182,242,74,.45))}
+  .end .name{font:800 128px var(--mono);color:var(--fg);letter-spacing:-3px;margin-top:14px}
+  .end .name .mk{color:var(--lime)}
+  .end .tag{font:600 56px var(--sans);color:var(--lime);margin-top:18px}
+  .end .qrbox{margin-top:46px;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .end .qr{width:220px;height:220px;border:4px solid var(--lime);border-radius:14px;overflow:hidden;background:#fff;
+           display:flex;align-items:center;justify-content:center}
+  .end .qr img{width:100%;height:100%;display:block}
+  .end .qrcap{font:400 26px var(--sans);color:var(--dim)}
+
+  @keyframes pop{to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes groupout{to{opacity:0;transform:scale(.96)}}
+  @keyframes fadein{to{opacity:1}}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="grain"></div>
+    <div class="nums">
+      <div class="stat"><div class="n">−84%</div><div class="l">警報密度</div><div class="s">規則選點 × 模型判斷</div></div>
+      <div class="stat"><div class="n">78.7%</div><div class="l">端到端偵測率</div><div class="s">自建測試集 · 4 種語言</div></div>
+      <div class="stat"><div class="n">3.9×</div><div class="l">一般 CPU 就跑得動</div><div class="s">OpenVINO INT8 · 本機</div></div>
+    </div>
+    <div class="end">
+      <svg class="logo" viewBox="0 0 120 120" fill="none">
+        <circle cx="50" cy="50" r="34" stroke="var(--lime)" stroke-width="8" fill="rgba(182,242,74,.07)"/>
+        <line x1="74" y1="74" x2="106" y2="106" stroke="var(--lime)" stroke-width="11" stroke-linecap="round"/>
+        <polyline points="45,40 34,50 45,60" stroke="#e8edf2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="55,40 66,50 55,60" stroke="#e8edf2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="name"><span class="mk">▌</span>NetLens Reviewer</div>
+      <div class="tag">上線前，多一道把關</div>
+      <div class="qrbox">
+        <div class="qr"><img src="assets/qr.png" alt="GitHub QR"></div>
+        <div class="qrcap">github.com/Fenghsuisme/NUK_NetLens_Reviewer</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

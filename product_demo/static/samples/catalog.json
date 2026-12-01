@@ -1,0 +1,422 @@
+[
+  {
+    "id": "py-booking",
+    "language": "Python",
+    "title": "預約管理 API",
+    "files": [
+      {
+        "path": "python/booking/app.py",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "管理 API 缺少登入驗證",
+            "line": 3,
+            "category": "Broken Access Control",
+            "impact": "管理端點收到請求後直接回傳所有預約，沒有確認操作者身分。",
+            "law": "若預約資料含姓名與電話，需限制只有授權人員可以查閱。",
+            "fix": "在處理預約資料前加入伺服器端登入驗證與角色授權。"
+          }
+        ]
+      },
+      {
+        "path": "python/booking/database.py",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "預約查詢存在 SQL 注入",
+            "line": 2,
+            "category": "SQL Injection",
+            "impact": "使用者名稱直接串進 SQL，可能讓查詢條件被改寫。",
+            "law": "請確認資料庫查詢不會讓未授權者存取個人資料。",
+            "fix": "改用參數化查詢，將 username 作為獨立參數傳入。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "py-shop",
+    "language": "Python",
+    "title": "小型商店結帳服務",
+    "files": [
+      {
+        "path": "python/shop/checkout.py",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "訂單查詢使用未參數化輸入",
+            "line": 62,
+            "category": "SQL Injection",
+            "impact": "手機號碼直接拼進資料庫查詢，任何人都能撈出所有客人的姓名與電話。",
+            "law": "限制訂單資料存取並避免個人與交易資料外洩。",
+            "fix": "使用資料庫游標的參數化查詢，例如 WHERE id = ?。"
+          }
+        ]
+      },
+      {
+        "path": "python/shop/config.py",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "資料庫密碼寫在程式碼中",
+            "line": 7,
+            "category": "Hard-coded Secret",
+            "impact": "憑證可能隨原始碼提交或分享而外洩。",
+            "law": "憑證外洩可能導致未授權存取與資料風險。",
+            "fix": "改由環境變數或祕密管理服務提供密碼，並輪替已曝光憑證。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "py-files",
+    "language": "Python",
+    "title": "檔案與報表工具",
+    "files": [
+      {
+        "path": "python/files/upload.py",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "上傳路徑缺少安全限制",
+            "line": 4,
+            "category": "Unrestricted File Upload",
+            "impact": "上傳檔案直接使用原始檔名，缺少內容與保存目錄控管。",
+            "law": "確認上傳內容、存取權限、保存期限與刪除方式。",
+            "fix": "採用副檔名與 MIME 白名單、隨機檔名，並保存於不可執行目錄。"
+          }
+        ]
+      },
+      {
+        "path": "python/files/report.py",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "報表名稱可能造成命令注入",
+            "line": 4,
+            "category": "Command Injection",
+            "impact": "使用者輸入被串入 shell 命令，可能讓系統執行非預期操作。",
+            "law": "系統命令需採最小權限並限制外部輸入。",
+            "fix": "避免 shell=True，改用固定執行檔與參數陣列，並驗證允許的報表名稱。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "js-member",
+    "language": "JavaScript",
+    "title": "會員入口網站",
+    "files": [
+      {
+        "path": "javascript/member/render.js",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "頁面內容可能觸發 DOM 型 XSS",
+            "line": 13,
+            "category": "Cross-Site Scripting (XSS)",
+            "impact": "網址片段被當成 HTML 插入頁面，瀏覽器可能將其解讀為可執行標記。",
+            "law": "避免惡意內容在其他會員瀏覽器中執行並接觸個人資料。",
+            "fix": "以 textContent 顯示純文字；若必須呈現 HTML，使用可信任的消毒流程。"
+          }
+        ]
+      },
+      {
+        "path": "javascript/member/api.js",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "前端程式含有固定存取權杖",
+            "line": 2,
+            "category": "Hard-coded Secret",
+            "impact": "前端原始碼可被使用者查看，固定權杖可能被複製使用。",
+            "law": "權杖外洩可能造成未授權存取。",
+            "fix": "不要在前端保存祕密，改由伺服器端保管並代理 API 請求。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "js-store",
+    "language": "JavaScript",
+    "title": "商店訂單服務",
+    "files": [
+      {
+        "path": "javascript/store/query.js",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "訂單查詢存在 SQL 注入",
+            "line": 3,
+            "category": "SQL Injection",
+            "impact": "查詢將外部訂單編號直接串入 SQL，可能改變查詢條件。",
+            "law": "避免未授權查閱其他客戶的訂單或個人資料。",
+            "fix": "使用資料庫驅動程式的參數化查詢。"
+          }
+        ]
+      },
+      {
+        "path": "javascript/store/routes.js",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "伺服器信任用戶端傳入的管理角色",
+            "line": 3,
+            "category": "Broken Access Control",
+            "impact": "角色資訊來自請求本文，呼叫者可能自行修改角色欄位。",
+            "law": "個人資料與訂單操作應由伺服器端驗證權限。",
+            "fix": "從已驗證的伺服器端工作階段讀取身分與角色，不採信用戶端角色欄位。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "js-upload",
+    "language": "JavaScript",
+    "title": "客服附件與個人資料頁",
+    "files": [
+      {
+        "path": "javascript/upload/attachments.js",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "附件只在前端檢查副檔名",
+            "line": 3,
+            "category": "Unrestricted File Upload",
+            "impact": "僅由瀏覽器檢查檔名不足以保證上傳內容安全。",
+            "law": "確認附件保存與存取權限，避免其他使用者讀取。",
+            "fix": "在伺服器端檢查檔案內容、大小與白名單，並使用隨機檔名。"
+          }
+        ]
+      },
+      {
+        "path": "javascript/upload/profile.js",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "未信任的會員名稱以 HTML 插入頁面",
+            "line": 3,
+            "category": "Cross-Site Scripting (XSS)",
+            "impact": "會員名稱被當成 HTML 呈現，可能影響檢視頁面的其他使用者。",
+            "law": "避免個人資料頁面遭跨站腳本操控。",
+            "fix": "使用 textContent 或安全的前端模板輸出方式。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "php-booking",
+    "language": "PHP",
+    "title": "活動預約網站",
+    "files": [
+      {
+        "path": "php/booking/search.php",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "預約搜尋存在 SQL 注入",
+            "line": 4,
+            "category": "SQL Injection",
+            "impact": "GET 參數直接拼入 SQL，可能讀取非預期預約資料。",
+            "law": "若資料含姓名或聯絡方式，應限制資料庫查詢權限。",
+            "fix": "使用 PDO prepared statement 與 bindValue 綁定查詢值。"
+          }
+        ]
+      },
+      {
+        "path": "php/booking/admin.php",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "後台頁面缺少登入與角色檢查",
+            "line": 3,
+            "category": "Broken Access Control",
+            "impact": "頁面直接列出所有預約，沒有先確認操作者權限。",
+            "law": "限制個人資料僅供有業務需要的人員存取。",
+            "fix": "在輸出預約前執行伺服器端登入驗證與管理員授權。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "php-store",
+    "language": "PHP",
+    "title": "商店會員與付款設定",
+    "files": [
+      {
+        "path": "php/store/cart.php",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "購物車頁面有反射型 XSS 風險",
+            "line": 44,
+            "category": "Cross-Site Scripting (XSS)",
+            "impact": "請求參數未編碼就輸出到 HTML，可能被瀏覽器當成標記。",
+            "law": "避免攻擊內容影響其他顧客的瀏覽器與資料。",
+            "fix": "輸出前使用 htmlspecialchars，並指定 UTF-8 字元編碼。"
+          }
+        ]
+      },
+      {
+        "path": "php/store/config.php",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "資料庫帳密硬編碼",
+            "line": 9,
+            "category": "Hard-coded Secret",
+            "impact": "程式碼分享或版本庫外洩時，資料庫帳密也會一併曝光。",
+            "law": "帳密外洩可能造成未授權存取與個資風險。",
+            "fix": "將帳密移到環境變數或祕密管理服務，並輪替已曝光的密碼。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "php-upload",
+    "language": "PHP",
+    "title": "文件上傳與報表中心",
+    "files": [
+      {
+        "path": "php/files/upload.php",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "上傳檔案缺少伺服器端類型驗證",
+            "line": 4,
+            "category": "Unrestricted File Upload",
+            "impact": "程式直接保存上傳內容，未驗證內容類型與安全保存位置。",
+            "law": "確認檔案存取權限、保存位置與刪除政策。",
+            "fix": "在伺服器端驗證 MIME、大小與副檔名，並保存於不可執行目錄。"
+          }
+        ]
+      },
+      {
+        "path": "php/files/report.php",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "報表路徑可能遭路徑穿越",
+            "line": 3,
+            "category": "Path Traversal",
+            "impact": "請求參數直接用來組合檔案路徑，可能讀取報表目錄以外的檔案。",
+            "law": "限制系統檔案存取範圍，避免接觸非授權資料。",
+            "fix": "使用固定根目錄解析正規化路徑，並確認最終路徑仍位於根目錄中。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "java-member",
+    "language": "Java",
+    "title": "會員資料服務",
+    "files": [
+      {
+        "path": "java/member/MemberDao.java",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "會員查詢存在 SQL 注入",
+            "line": 6,
+            "category": "SQL Injection",
+            "impact": "Statement 查詢直接串接使用者輸入，可能讓查詢條件被改寫。",
+            "law": "避免未授權查詢會員個人資料。",
+            "fix": "改用 PreparedStatement，並以 ? 參數綁定 username。"
+          }
+        ]
+      },
+      {
+        "path": "java/member/AdminController.java",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "管理端點缺少授權檢查",
+            "line": 2,
+            "category": "Broken Access Control",
+            "impact": "端點直接回傳會員資料，沒有確認呼叫者是否為授權管理員。",
+            "law": "限制會員資料僅供授權人員存取。",
+            "fix": "加入伺服器端身分驗證與角色授權，並記錄管理資料存取。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "java-store",
+    "language": "Java",
+    "title": "商店設定與檔案服務",
+    "files": [
+      {
+        "path": "java/store/DbConfig.java",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "資料庫密碼硬編碼",
+            "line": 11,
+            "category": "Hard-coded Secret",
+            "impact": "密碼存在原始碼中，可能隨版本庫或套件一併外洩。",
+            "law": "憑證外洩可能導致未授權存取與資料風險。",
+            "fix": "使用環境變數或祕密管理服務載入密碼，並輪替已曝光憑證。"
+          }
+        ]
+      },
+      {
+        "path": "java/store/ReportReader.java",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "報表讀取存在路徑穿越",
+            "line": 29,
+            "category": "Path Traversal",
+            "impact": "外部檔名直接組進檔案路徑，可能讀取指定目錄以外的檔案。",
+            "law": "限制可讀取的檔案範圍，避免未授權接觸其他資料。",
+            "fix": "正規化路徑並確認解析後的目標仍在允許的根目錄之下。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "java-report",
+    "language": "Java",
+    "title": "報表匯出服務",
+    "files": [
+      {
+        "path": "java/report/ReportServlet.java",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "回應頁面未編碼報表名稱",
+            "line": 3,
+            "category": "Cross-Site Scripting (XSS)",
+            "impact": "外部輸入直接寫入 HTML 回應，瀏覽器可能將其解讀為標記。",
+            "law": "避免惡意內容影響管理員或客戶的瀏覽器。",
+            "fix": "對 HTML 輸出進行適當編碼，或使用安全的模板輸出。"
+          }
+        ]
+      },
+      {
+        "path": "java/report/ExportService.java",
+        "findings": [
+          {
+            "severity": "warning",
+            "title": "匯出命令參數未安全處理",
+            "line": 4,
+            "category": "Command Injection",
+            "impact": "外部檔名被直接串入系統命令，可能導致非預期命令執行。",
+            "law": "系統命令應採最小權限並限制輸入。",
+            "fix": "避免拼接 shell 命令，改用固定程式與安全參數陣列。"
+          }
+        ]
+      }
+    ]
+  }
+]

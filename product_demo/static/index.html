@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <title>NetLens｜網站安全健檢</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('netlens-theme')||'dark'}catch(e){}</script>
+  <link rel="stylesheet" href="style.css?v=20261124-logo">
+  <link rel="stylesheet" href="theme-dark.css?v=20261124-logo">
+  <link rel="stylesheet" href="stage.css?v=20261121-tech5">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="NetLens 首頁">
+      <span class="brand-mark"><img src="logo.svg?v=1" alt="" width="34" height="34"></span><span class="brand-name">NetLens</span><span class="brand-tag">網站安全健檢</span>
+    </a>
+    <nav class="main-nav" aria-label="主要導覽">
+      <button class="nav-link active" data-view="home">我的專案</button>
+      <button class="nav-link" data-view="plans">方案與計費</button>
+      <button class="nav-link" data-view="history">檢測紀錄</button>
+      <button class="nav-link" data-view="about">說明</button>
+    </nav>
+    <button class="reset-button" id="reset-demo" title="清空所有檢測紀錄">⟲ 清空</button>
+    <button class="theme-toggle" id="theme-toggle" aria-label="切換深淺色">☀</button>
+    <div class="account-menu"><span class="avatar">林</span><span>展示帳戶</span><span class="chevron">▾</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="view active" id="view-home">
+      <div class="page-heading">
+        <div><div class="eyebrow">NETLENS SECURITY CHECK</div><h1>網站安全，一眼看懂。</h1><p>把 AI 寫的程式交給 NetLens，先健檢、再安心上線。</p></div>
+        <button class="button primary" id="open-scan"><span class="plus">＋</span> 開始新檢測</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <aside class="summary-card card" id="summary-card">
+          <div class="card-title-row"><div><h2>資安紅綠燈</h2><p id="report-project">尚未提交程式</p></div><span class="status-pill" id="report-date">尚未檢測</span></div>
+          <div class="score-row">
+            <div class="donut" id="risk-donut"><div class="donut-center"><strong id="issue-total">—</strong><span id="donut-label">尚無結果</span></div></div>
+            <div class="score-copy"><div class="score-legend red"><i></i><span>立即處理</span><b id="critical-count">—</b></div><div class="score-legend amber"><i></i><span>建議檢查</span><b id="warning-count">—</b></div><div class="score-legend green"><i></i><span>未發現問題</span><b id="safe-count">—</b></div></div>
+          </div>
+          <div class="report-meta"><span>掃描檔案 <b id="file-count">—</b></span><span>檢測時間 <b id="scan-duration">—</b></span></div>
+          <div class="verdict hidden" id="verdict"></div>
+        </aside>
+
+        <section class="findings-card card">
+          <div class="card-title-row findings-heading"><div><h2>需要處理的問題</h2><p>我們把技術風險翻成容易理解的提醒</p></div><button class="button outline small" id="rescan">↻ 重新檢測</button></div>
+          <div class="finding-list" id="finding-list"></div>
+          <div class="card-footer"><span id="finding-footnote">顯示本次檢測的優先項目</span><button class="text-button" id="open-full-report">查看完整報告 →</button></div>
+        </section>
+      </div>
+
+      <section class="lower-grid">
+        <div class="card plan-widget">
+          <div class="card-title-row"><div><h2>目前使用方案</h2><p>依使用需求隨時調整</p></div><span class="plan-chip" id="current-plan-chip">免費檢測</span></div>
+          <div class="quota-line"><span id="quota-label">本月免費檢測</span><strong><b id="quota-used">0</b><span id="quota-limit"> / 1 次</span></strong></div><div class="quota-track" id="quota-track"><i id="quota-progress"></i></div><p class="usage-note" id="usage-note"></p>
+          <button class="button secondary full" data-go="plans">查看所有方案</button>
+        </div>
+        <div class="lower-stack">
+          <div class="card loop-widget"><div class="loop-icon">↻</div><div class="loop-copy"><h2>修好後，一鍵再確認</h2><p>依最近一次檢測結果，由本機 AI 產生修正版，並立即交由 NetLens 重新檢測。</p></div><div class="hero-actions"><button class="button outline hidden" id="open-diff">修復前後對照</button><button class="button primary" id="loop-repair">✦ AI 一鍵修復</button></div></div>
+          <div class="card badge-widget"><div class="badge-mark" id="badge-mark">N</div><div class="badge-copy"><h2>上線前檢查</h2><p id="badge-note">完成一次沒有紅燈、黃燈的檢測，即可取得資安自主檢測紀錄。</p></div><span class="badge-status" id="badge-status">尚未通過</span><button class="button outline small" id="open-checklist">個資法檢核清單</button></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="view-plans">
+      <div class="page-heading"><div><div class="eyebrow">PLANS &amp; BILLING</div><h1>挑選適合你的守護方式</h1><p>免費開始，依檢測頻率選擇方案。</p></div><div class="current-plan-box"><span>目前方案</span><strong id="plans-current">免費檢測</strong></div></div>
+      <div class="pricing-grid" id="pricing-grid"></div>
+      <div class="billing-section card">
+        <div class="card-title-row"><div><h2>計費紀錄</h2><p>保留方案選擇與展示訂單，方便現場查看</p></div><span class="demo-tag">展示模式・不扣款</span></div>
+        <div class="table-wrap"><table><thead><tr><th>日期</th><th>訂單編號</th><th>方案</th><th>付款人</th><th>金額</th><th>狀態</th></tr></thead><tbody id="billing-rows"></tbody></table></div>
+        <div class="empty-state hidden" id="billing-empty"><div class="empty-icon">▤</div><strong>還沒有計費紀錄</strong><p>選擇一個方案，建立展示訂單後就會記錄在這裡。</p></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-history">
+      <div class="page-heading"><div><div class="eyebrow">SCAN HISTORY</div><h1>每次檢測，都有紀錄</h1><p>查看風險變化，確認修改後是否改善。</p></div><button class="button primary" id="history-scan">＋ 開始新檢測</button></div>
+      <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>專案</th><th>檢測時間</th><th>檔案</th><th>立即處理</th><th>建議檢查</th><th>資料來源</th><th></th></tr></thead><tbody id="scan-rows"></tbody></table></div><div class="empty-state hidden" id="scans-empty"><div class="empty-icon">⌕</div><strong>尚無檢測紀錄</strong><p>上傳程式碼後，報告會保存在此帳戶。</p></div></div>
+    </section>
+
+    <section class="view" id="view-about">
+      <div class="page-heading"><div><div class="eyebrow">HOW NETLENS WORKS</div><h1>把資安工程師變成一個按鈕</h1><p>讓不會寫程式的人，也能看懂風險、知道下一步。</p></div></div>
+      <div class="steps-grid"><article class="card step-card"><span class="step-number">01</span><h2>提交程式</h2><p>將多個程式檔提交給 NetLens；掃描在這台電腦上完成，程式碼不會上傳到外部。</p></article><article class="card step-card"><span class="step-number">02</span><h2>兩階段分析</h2><p>先由 Semgrep 規則定位可疑程式，再由 CodeBERT 模型（Intel OpenVINO 加速）複核。</p></article><article class="card step-card"><span class="step-number">03</span><h2>查看檢測報告</h2><p>整理 NetLens 回傳的風險、行號與修復建議；可複製提示詞交給 AI 工具。</p></article></div>
+      <div class="card support-card"><h2>實際模式支援的語言</h2><div class="language-tags"><span>Python</span><span>JavaScript</span><span>PHP</span><span>Java</span></div><p>掃描結果是輔助檢測，建議檢查項目仍需依實際程式與部署情境判斷。</p></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© NetLens</span><span>讓每個人都能安心使用 AI 寫程式</span><span class="local-badge"><i></i> 本機展示服務</span></footer>
+
+  <div class="modal-backdrop hidden" id="scan-modal" role="dialog" aria-modal="true" aria-labelledby="scan-title">
+    <div class="modal wide-modal" id="scan-modal-body"><button class="close-modal" data-close="scan-modal" aria-label="關閉">×</button><div class="eyebrow">NEW SECURITY CHECK</div><h2 id="scan-title">開始新的檢測</h2><p class="modal-intro">上傳現有程式碼直接健檢，或描述需求讓本機 AI 先寫程式再檢查。</p>
+      <label class="field-label" for="project-name">專案名稱</label><input class="text-input" id="project-name" value="我的網站" maxlength="100">
+      <div class="segmented" role="tablist" aria-label="檢測來源">
+        <button class="segment active" role="tab" aria-selected="true" data-pane="upload"><span>⇪</span> 上傳程式碼</button>
+        <button class="segment" role="tab" aria-selected="false" data-pane="generate"><span>✦</span> 請 AI 產生程式</button>
+      </div>
+      <div class="pane" id="pane-upload">
+        <div class="sample-strip"><div class="sample-strip-title"><span>⚡ 快速試用：選一個內建範例專案</span><span>或上傳自己的程式 ↓</span></div><div class="sample-grid" id="sample-grid"></div></div>
+        <div class="upload-zone" id="upload-zone"><input id="source-files" type="file" multiple accept=".py,.js,.jsx,.php,.java" aria-label="選擇程式檔案"><span class="upload-icon">↑</span><strong>拖曳檔案到這裡，或<span class="link-text">點擊選擇</span></strong><small>支援 Python、JavaScript、PHP、Java；可一次選多個檔案，單檔上限 2 MB</small></div>
+        <div id="uploaded-files" class="uploaded-files hidden"></div>
+        <div class="scan-actions"><button class="button outline hidden" id="scan-uploaded">開始 NetLens 健檢 →</button><button class="button glow" id="oneclick-scan">⚡ 一鍵健檢並修復</button></div>
+      </div>
+      <div class="pane hidden" id="pane-generate">
+        <label class="field-label" for="project-prompt">告訴 AI 你要建立什麼</label><textarea class="text-input project-prompt" id="project-prompt" rows="4" placeholder="例如：建立一個 Python Flask 登入網站，使用 SQLite 儲存使用者資料，包含登入、註冊與管理員頁面。請輸出完整多檔專案。"></textarea>
+        <label class="field-label" for="ollama-model">本機 Ollama 模型</label><select class="text-input" id="ollama-model"><option value="">正在讀取本機模型…</option></select><small class="model-status" id="model-status">自動讀取此電腦已安裝的 Ollama 模型。</small>
+        <button class="button primary full" id="generate-project">由 Ollama 生成程式</button>
+      </div>
+      <div class="workflow-progress hidden" id="workflow-progress" aria-live="polite"><span class="progress-spinner"></span><div class="progress-copy"><div class="progress-head"><strong id="workflow-title">準備中</strong><span class="progress-time" id="workflow-time">0 秒</span></div><small id="workflow-note">請稍候。</small><ol class="progress-steps" id="workflow-steps"></ol><div class="progress-track"><i id="workflow-bar"></i></div></div></div>
+      <div class="inline-error hidden" id="workflow-error"></div>
+      <section class="scan-complete hidden" id="scan-complete"><div class="result-badge" id="scan-result-icon">!</div><div class="result-copy"><h3 id="scan-result-title">NetLens 掃描完成</h3><p id="scan-result-summary"></p><div class="result-stats" id="scan-result-stats"></div><div class="workflow-actions"><button class="button primary" id="view-report">查看檢測報告 →</button><button class="button outline" id="repair-project">✦ AI 一鍵修復並重新檢測</button></div></div></section>
+      <section class="repair-section hidden" id="repair-section"><div class="section-title-row"><h3>修復版程式</h3><button class="button secondary small" id="download-repaired">下載全部程式碼</button></div><div class="generated-layout"><div class="generated-file-list" id="repaired-file-list"></div><pre class="generated-code" id="repaired-code"></pre></div><button class="button outline small" id="rescan-repaired">↻ 再掃描一次修復版</button></section>
+      <section class="generated-section hidden" id="generated-section"><div class="section-title-row"><h3>Ollama 產生的專案</h3><button class="button secondary small" id="download-generated">下載全部程式碼</button></div><div class="generated-layout"><div class="generated-file-list" id="generated-file-list"></div><pre class="generated-code" id="generated-code"></pre></div><button class="button primary" id="scan-generated-project">開始 NetLens 健檢 →</button></section>
+      <section class="uploaded-preview-section hidden" id="uploaded-preview-section"><div class="section-title-row"><h3>本次上傳的程式</h3><button class="button secondary small" id="download-uploaded">下載全部程式碼</button></div><div class="generated-layout"><div class="generated-file-list" id="uploaded-file-list"></div><pre class="generated-code" id="uploaded-code"></pre></div></section>
+      <div class="modal-actions"><span class="privacy-note"><i class="dot-green"></i>掃描與 AI 修復都在這台電腦上執行，程式碼不會上傳到外部</span></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="billing-modal" role="dialog" aria-modal="true" aria-labelledby="billing-title"><div class="modal"><button class="close-modal" data-close="billing-modal" aria-label="關閉">×</button><div class="eyebrow">DEMO CHECKOUT</div><h2 id="billing-title">建立方案紀錄</h2><p class="modal-intro" id="billing-description"></p><label class="field-label" for="payer-name">付款人／客戶名稱</label><input class="text-input" id="payer-name" value="NetLens 展示帳戶" maxlength="80"><div class="checkout-total"><span>展示訂單金額</span><strong id="checkout-amount">NT$ 0</strong></div><div class="demo-disclaimer">此為現場展示用訂單紀錄，尚未串接金流，不會實際扣款。</div><div class="modal-actions"><button class="button secondary" data-close="billing-modal">取消</button><button class="button primary" id="confirm-billing">建立紀錄</button></div></div></div>
+
+  <div class="modal-backdrop hidden" id="prompt-modal" role="dialog" aria-modal="true" aria-labelledby="prompt-title"><div class="modal"><button class="close-modal" data-close="prompt-modal" aria-label="關閉">×</button><div class="eyebrow">AI FIX PROMPT</div><h2 id="prompt-title">修復提示詞</h2><p class="modal-intro">複製以下內容，貼到你原本使用的 ChatGPT、Gemini 或 Cursor。</p><div class="prompt-context" id="prompt-context"></div><pre class="prompt-box" id="prompt-text"></pre><div class="modal-actions"><span class="copy-feedback" id="copy-feedback"></span><button class="button primary" id="copy-prompt">▣ 複製修復提示詞</button></div></div></div>
+
+  <div class="modal-backdrop hidden" id="checklist-modal" role="dialog" aria-modal="true" aria-labelledby="checklist-title"><div class="modal"><button class="close-modal" data-close="checklist-modal" aria-label="關閉">×</button><div class="eyebrow">PERSONAL DATA CHECKLIST</div><h2 id="checklist-title">個資法上線檢核清單</h2><p class="modal-intro">若網站會蒐集姓名、電話、地址或付款資訊，上線前可逐項確認。</p><div class="checklist"><label><input type="checkbox"><span><b>只蒐集服務所需資料</b><small>表單欄位、蒐集目的和告知內容一致。</small></span></label><label><input type="checkbox"><span><b>限制資料存取權限</b><small>管理後台需登入，並依職務授權。</small></span></label><label><input type="checkbox"><span><b>保護帳密與傳輸</b><small>密碼不寫在程式碼，網站使用 HTTPS。</small></span></label><label><input type="checkbox"><span><b>訂定保存與刪除方式</b><small>到期資料可依規則刪除或去識別化。</small></span></label><label><input type="checkbox"><span><b>準備異常與外洩處理流程</b><small>知道如何停用帳號、保全紀錄與通知相關人員。</small></span></label></div><div class="demo-disclaimer">此清單為產品展示內容，不構成法律意見。</div></div></div>
+
+  <div class="modal-backdrop hidden diff-modal" id="diff-modal" role="dialog" aria-modal="true" aria-labelledby="diff-title"><div class="modal"><button class="close-modal" data-close="diff-modal" aria-label="關閉">×</button><div class="eyebrow">BEFORE / AFTER</div><h2 id="diff-title">修復前後對照</h2><p class="modal-intro">左邊紅色是 NetLens 標出的漏洞與被改掉的程式，右邊綠色是 AI 修復後的寫法。</p><div id="diff-body"></div></div></div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="quota-warning-modal" role="dialog" aria-modal="true" aria-labelledby="quota-warning-title">
+    <div class="modal narrow-modal"><button class="close-modal" data-close="quota-warning-modal" aria-label="關閉">×</button><div class="notice-mark">!</div><h2 id="quota-warning-title">本月免費檢測已用完</h2><p class="modal-intro">免費方案每月可檢測 1 次。升級「單次健檢」即可取得完整報告，並在 7 天內不限次重新檢測。</p><div class="modal-actions"><button class="button secondary" data-close="quota-warning-modal">稍後再說</button><button class="button primary" id="quota-warning-ok">查看方案</button></div></div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal narrow-modal"><button class="close-modal" data-close="reset-modal" aria-label="關閉">×</button><div class="notice-mark">⟲</div><h2 id="reset-title">清空展示資料？</h2><p class="modal-intro">會刪除所有檢測紀錄與計費紀錄，方案回到免費檢測，首頁回到「尚未檢測」。這個動作無法復原。</p><div class="modal-actions"><button class="button secondary" data-close="reset-modal">取消</button><button class="button danger" id="reset-confirm">確定清空</button></div></div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="full-report-modal" role="dialog" aria-modal="true" aria-labelledby="full-report-title">
+    <div class="modal wide-modal report-modal"><button class="close-modal" data-close="full-report-modal" aria-label="關閉">×</button><div class="eyebrow">NETLENS SECURITY REPORT</div><h2 id="full-report-title">完整檢測報告</h2><p class="modal-intro" id="full-report-meta"></p><div class="report-summary" id="full-report-summary"></div><div id="full-report-body"></div><div class="modal-actions"><span class="privacy-note">掃描結果為輔助檢測，黃燈項目請依實際情境人工確認。</span><button class="button secondary" onclick="window.print()">列印／另存 PDF</button></div></div>
+  </div>
+<script src="app.js?v=20261123-b"></script>
+<script src="stage.js?v=20261123-b"></script>
+</body>
+</html>
